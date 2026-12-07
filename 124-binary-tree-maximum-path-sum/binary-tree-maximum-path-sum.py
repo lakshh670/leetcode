@@ -5,17 +5,16 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def maxPathSum(self, root: Optional[TreeNode]) -> int:
-        ans=root.val
-        def dfs(node):
-            nonlocal ans
+    def maxPathSum(self, root: TreeNode | None) -> int:
+        self.ans=float('-inf')
+        def path_sum(node):
             if node is None:
                 return 0
-            left_sum=max(0,dfs(node.left))
-            right_sum=max(0,dfs(node.right))
-            ans=max(ans,node.val+left_sum+right_sum)
-            return node.val+max(left_sum,right_sum)
-        dfs(root)
-        return ans
-            
+            ls=max(0,path_sum(node.left))
+            rs=max(0,path_sum(node.right))
+            self.ans=max(self.ans,node.val+ls+rs)
+            return node.val+max(ls,rs)
+        path_sum(root)
+        return self.ans
+
         
