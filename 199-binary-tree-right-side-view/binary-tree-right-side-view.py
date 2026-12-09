@@ -6,7 +6,7 @@
 #         self.right = right
 class Solution:
     def rightSideView(self, root: TreeNode | None) -> list[int]:
-        level,tree=[],[]
+        level=[]
         ans=[]
         q=deque()
         if root:
@@ -22,11 +22,10 @@ class Solution:
                     q.append(node.right)
                 
             else:
-                tree.append(level)
+                ans.append(level[-1])
                 level=[]
                 if q:
                     q.append(None)
-        for level in tree:
-            ans.append(level[-1])
+        
         return ans
         
