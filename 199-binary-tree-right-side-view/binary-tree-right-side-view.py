@@ -4,24 +4,29 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
-from collections import deque
 class Solution:
-    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
-        if not root:
-            return []
+    def rightSideView(self, root: TreeNode | None) -> list[int]:
+        level,tree=[],[]
+        ans=[]
         q=deque()
-        res=[]
-        q.append(root)
+        if root:
+            q.append(root)
+            q.append(None)
         while q:
-            n=len(q)
-            for i in range(n):
-                node=q.popleft()
-                if i==n-1:
-                    res.append(node.val)
+            node=q.popleft()
+            if node:
+                level.append(node.val)
                 if node.left:
                     q.append(node.left)
                 if node.right:
                     q.append(node.right)
-        return res
-
+                
+            else:
+                tree.append(level)
+                level=[]
+                if q:
+                    q.append(None)
+        for level in tree:
+            ans.append(level[-1])
+        return ans
         
