@@ -5,22 +5,20 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
-        self.k=k
-        self.ans=None
-        def find(root):
+    def kthSmallest(self, root: TreeNode | None, k: int) -> int:
+        self.x,self.ans=0,None
+        def inorder(root):
+            if root is None:
+                return 
             if self.ans is not None:
                 return
-            if root.left:
-                find(root.left)
-            if self.k==1:
+            inorder(root.left)
+            self.x+=1
+            if self.x==k:
                 self.ans=root.val
-                self.k-=1
+                self.x+=1
                 return
-            self.k-=1
-            if root.right:
-                find(root.right)
-        find(root)
+            inorder(root.right)
+        inorder(root)
         return self.ans
-
         
