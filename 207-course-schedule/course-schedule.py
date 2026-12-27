@@ -1,21 +1,21 @@
 class Solution:
-    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        in_deg=[0]*numCourses
         adj=defaultdict(list)
-        indeg=[0]*numCourses
         for u,v in prerequisites:
             adj[v].append(u)
-            indeg[u]+=1
+            in_deg[u]+=1
+        node_count=0
         q=deque()
-        for x in range(numCourses):
-            if indeg[x]==0:
-                q.append(x)
-        count=0
+        for i in range(numCourses):
+            if in_deg[i]==0:
+                q.append(i)
         while q:
             node=q.popleft()
-            count+=1
+            node_count+=1
             for neigh in adj[node]:
-                indeg[neigh]-=1
-                if not indeg[neigh]:
+                in_deg[neigh]-=1
+                if not in_deg[neigh]:
                     q.append(neigh)
-        return count==numCourses
+        return node_count==numCourses
         
