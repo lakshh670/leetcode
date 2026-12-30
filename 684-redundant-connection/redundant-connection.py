@@ -1,28 +1,29 @@
 class Solution:
-    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:
-        n=len(edges)
-        parent=[i for i in range(n+1)]
-        rank=[1]*(n+1)
-        def find_ulp(x):
-            if parent[x]==x:
-                return x
-            parent[x]=find_ulp(parent[x])
-            return parent[x]
-        def union(x,y):
-            ulp_x=find_ulp(x)
-            ulp_y=find_ulp(y)
-            if ulp_x!=ulp_y:
-                if rank[ulp_x]>rank[ulp_y]:
-                    parent[ulp_y]=ulp_x
-                elif rank[ulp_x]<rank[ulp_y]:
-                    parent[ulp_x]=ulp_y
-                else:
-                    parent[ulp_x]=ulp_y
-                    rank[ulp_y]+=1
-        ans=[]
+    def findRedundantConnection(self, edges: list[list[int]]) -> list[int]:
+        par=[i for i in range(len(edges)+1)]
+        rank=[1]*(len(edges)+1)
+        def find_par(u):
+
+            if par[u]==u:
+                return u
+            par[u]=find_par(par[u])
+            return par[u]
+        def union(u,v):
+            ulp_u,ulp_v=find_par(par[u]),find_par(par[v])
+            if ulp_u==ulp_v:
+                return
+            if rank[ulp_u]>rank[ulp_v]:
+                par[ulp_v]=ulp_u
+            elif rank[ulp_v]>rank[ulp_u]:
+                par[ulp_u]=ulp_v
+            else:
+                par[ulp_u]=ulp_v
+                rank[ulp_v]+=rank[ulp_u]
         for u,v in edges:
-            if find_ulp(u)==find_ulp(v):
-                ans=[u,v]
+            if find_par(u)==find_par(v):
+                return [u,v]
             union(u,v)
-        return ans
+
+
+
         
